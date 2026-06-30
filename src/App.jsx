@@ -1,121 +1,125 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import { useEffect, useState } from 'react'
+import ReactMarkdown from 'react-markdown'
+import resumen from '../docs_lozlui/01_resumen_lozlui.md?raw'
+import sqli from '../docs_lozlui/02_sqli_lozlui.md?raw'
+import xss from '../docs_lozlui/03_xss_lozlui.md?raw'
+import comandos from '../docs_lozlui/04_comandos_lozlui.md?raw'
+import activos from '../docs_lozlui/05_activos_lozlui.md?raw'
+import matriz from '../docs_lozlui/06_matriz_lozlui.md?raw'
+import controles from '../docs_lozlui/07_controles_lozlui.md?raw'
+import recuperacion from '../docs_lozlui/08_recuperacion_lozlui.md?raw'
+import prompts from '../docs_lozlui/09_prompts_lozlui.md?raw'
 import './App.css'
 
+const slides = [
+  {
+    title: 'Resumen ejecutivo',
+    excerpt: 'Una visión ligera y elegante de los hallazgos clave del informe.',
+    content: resumen,
+  },
+  {
+    title: 'SQL Injection',
+    excerpt: 'Detecta riesgos de inyección SQL y presenta recomendaciones claras.',
+    content: sqli,
+  },
+  {
+    title: 'Cross-Site Scripting',
+    excerpt: 'Expone los riesgos de XSS y cómo proteger tus formularios y páginas.',
+    content: xss,
+  },
+  {
+    title: 'Comandos críticos',
+    excerpt: 'Lista de acciones y comandos que debes auditar con prioridad.',
+    content: comandos,
+  },
+  {
+    title: 'Activos relevantes',
+    excerpt: 'Inventario de activos críticos para la auditoría y su contexto.',
+    content: activos,
+  },
+  {
+    title: 'Matriz de riesgos',
+    excerpt: 'Una matriz que ayuda a priorizar hallazgos por impacto y probabilidad.',
+    content: matriz,
+  },
+  {
+    title: 'Controles recomendados',
+    excerpt: 'Controles prácticos para mejorar la postura de seguridad.',
+    content: controles,
+  },
+  {
+    title: 'Recuperación',
+    excerpt: 'Estrategias de recuperación y continuidad después de un incidente.',
+    content: recuperacion,
+  },
+  {
+    title: 'Prompts y conclusiones',
+    excerpt: 'Cierre de la presentación con prompts útiles y próximos pasos.',
+    content: prompts,
+  },
+]
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [currentSlide, setCurrentSlide] = useState(0)
+  const [transitioning, setTransitioning] = useState(true)
+
+  useEffect(() => {
+    setTransitioning(false)
+    const timeout = window.setTimeout(() => setTransitioning(true), 40)
+    return () => window.clearTimeout(timeout)
+  }, [currentSlide])
+
+  const slide = slides[currentSlide]
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="presentation-root">
+      <div className="presentation-shell">
+        <header className="presentation-header">
+          <div>
+            <span className="presentation-tag">Resultados Auditoría Lozlui</span>
+            <h1>Presentación interactiva</h1>
+            <p className="presentation-intro">
+              Una experiencia tipo canvas con transiciones suaves y colores pastel para cada documento clave.
+            </p>
+          </div>
+          <div className="presentation-status">
+            <span>{currentSlide + 1} / {slides.length}</span>
+          </div>
+        </header>
 
-      <div className="ticks"></div>
+        <main className="presentation-card-wrapper">
+          <section className={`presentation-card ${transitioning ? 'fade-in' : 'fade-out'}`}>
+            <div className="presentation-badge">Diapositiva actual</div>
+            <h2>{slide.title}</h2>
+            <p className="slide-excerpt">{slide.excerpt}</p>
+            <div className="slide-content-wrapper">
+              <div className="slide-content">
+                <ReactMarkdown
+                  components={{
+                    img: ({ node, ...props }) => (
+                      <img className="markdown-image" alt={props.alt} {...props} />
+                    ),
+                  }}
+                >
+                  {slide.content}
+                </ReactMarkdown>
+              </div>
+            </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+            <div className="slide-actions">
+              <div className="nav-buttons">
+                <button className="button button-secondary" type="button" onClick={() => setCurrentSlide((value) => (value - 1 + slides.length) % slides.length)}>
+                  Anterior
+                </button>
+                <button className="button button-secondary button-secondary--accent" type="button" onClick={() => setCurrentSlide((value) => (value + 1) % slides.length)}>
+                  Siguiente
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
   )
 }
 
